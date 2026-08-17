@@ -1,0 +1,52 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "patient-demo-002",
+        "gender": "male",
+        "birthDate": "1975-11-02"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "code": {
+          "text": "Stage III Non-Small Cell Lung Cancer (NSCLC)"
+        },
+        "onsetDateTime": "2025-01-10T00:00:00Z"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "ECOG Performance Status"
+        },
+        "valueString": "2",
+        "effectiveDateTime": "2025-05-15T00:00:00Z"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "EGFR mutation test"
+        },
+        "valueString": "Positive - exon 19 deletion",
+        "effectiveDateTime": "2025-01-15T00:00:00Z"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Procedure",
+        "code": {
+          "text": "Chemotherapy - Cisplatin/Etoposide"
+        },
+        "performedDateTime": "2025-05-01T00:00:00Z"
+      }
+    }
+  ]
+}

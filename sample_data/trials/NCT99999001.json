@@ -1,0 +1,11 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT99999001",
+      "briefTitle": "Study of Novel Combination Therapy in Stage II-III NSCLC Without Prior Chemotherapy"
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n- Age 18 years or older\n- Histologically confirmed Stage II-III Non-Small Cell Lung Cancer\n- ECOG performance status of 0 or 1\n- EGFR mutation negative\nExclusion Criteria:\n- Prior systemic chemotherapy within 6 months of enrollment\n- Known EGFR-activating mutation\n- Uncontrolled diabetes mellitus"
+    }
+  }
+}

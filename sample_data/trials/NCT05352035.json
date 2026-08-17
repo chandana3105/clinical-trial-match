@@ -1,0 +1,252 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT05352035",
+      "orgStudyIdInfo": {
+        "id": "2021-I2M-5-002"
+      },
+      "organization": {
+        "fullName": "Peking University People's Hospital",
+        "class": "OTHER"
+      },
+      "briefTitle": "Multiomics Tumor Evolution Model of NSCLC",
+      "officialTitle": "A Multiomics Study of Tumor Evolution Characteristics and Prognostic Model in Early-stage Non-small Cell Lung Cancer"
+    },
+    "statusModule": {
+      "statusVerifiedDate": "2025-04",
+      "overallStatus": "RECRUITING",
+      "expandedAccessInfo": {
+        "hasExpandedAccess": false
+      },
+      "startDateStruct": {
+        "date": "2022-04-20",
+        "type": "ACTUAL"
+      },
+      "primaryCompletionDateStruct": {
+        "date": "2026-12-31",
+        "type": "ESTIMATED"
+      },
+      "completionDateStruct": {
+        "date": "2026-12-31",
+        "type": "ESTIMATED"
+      },
+      "studyFirstSubmitDate": "2022-04-23",
+      "studyFirstSubmitQcDate": "2022-04-23",
+      "studyFirstPostDateStruct": {
+        "date": "2022-04-28",
+        "type": "ACTUAL"
+      },
+      "lastUpdateSubmitDate": "2025-04-27",
+      "lastUpdatePostDateStruct": {
+        "date": "2025-04-30",
+        "type": "ACTUAL"
+      }
+    },
+    "sponsorCollaboratorsModule": {
+      "responsibleParty": {
+        "type": "PRINCIPAL_INVESTIGATOR",
+        "investigatorFullName": "Jun Wang",
+        "investigatorTitle": "Member of the Chinese Academy of Engineering",
+        "investigatorAffiliation": "Peking University People's Hospital"
+      },
+      "leadSponsor": {
+        "name": "Peking University People's Hospital",
+        "class": "OTHER"
+      },
+      "collaborators": [
+        {
+          "name": "Chinese Academy of Medical Sciences",
+          "class": "OTHER"
+        }
+      ]
+    },
+    "oversightModule": {
+      "oversightHasDmc": false,
+      "isFdaRegulatedDrug": false,
+      "isFdaRegulatedDevice": false
+    },
+    "descriptionModule": {
+      "briefSummary": "The purpose of this study is to determine the evolutionary mechanism of early-stage non-small cell lung cancer and establish an accurate prognostic model and a recurrence monitoring system by multiomics analysis, which can be helpful for the individual and whole management of lung cancer patients and improve the overall prognosis.",
+      "detailedDescription": "Lung cancer is the leading cause of cancer-related death globally. Non-small cell lung cancer (NSCLC) accounts for 85% of lung cancer and surgery is still the main treatment strategy. This study will determine the evolutionary mechanism of early-stage non-small cell lung cancer and establish an accurate prognostic model and a recurrence monitoring system by multiomics analysis, which can be helpful for the individual and whole management of lung cancer patients and improve the overall prognosis."
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Non-small Cell Lung Cancer"
+      ],
+      "keywords": [
+        "Non-small cell lung cancer",
+        "Multiomics analysis",
+        "Tumor evolution",
+        "Tumor immune microenvironment",
+        "Circulating tumor DNA",
+        "Radiomics",
+        "Prognostic model"
+      ]
+    },
+    "designModule": {
+      "studyType": "OBSERVATIONAL",
+      "patientRegistry": false,
+      "designInfo": {
+        "observationalModel": "COHORT",
+        "timePerspective": "PROSPECTIVE"
+      },
+      "bioSpec": {
+        "retention": "SAMPLES_WITH_DNA",
+        "description": "tumor tissue and blood samples"
+      },
+      "enrollmentInfo": {
+        "count": 300,
+        "type": "ESTIMATED"
+      }
+    },
+    "armsInterventionsModule": {
+      "armGroups": [
+        {
+          "label": "Prospective cohort",
+          "description": "This cohort will enroll a total of 300 patients prospectively"
+        }
+      ]
+    },
+    "outcomesModule": {
+      "primaryOutcomes": [
+        {
+          "measure": "Disease-free survival (DFS)",
+          "description": "Time from randomization to disease recurrence or death from any cause.",
+          "timeFrame": "Through study completion, an average of 2 years"
+        },
+        {
+          "measure": "Overall survival (OS)",
+          "description": "Time from randomization to death from any cause.",
+          "timeFrame": "Through study completion, an average of 2 years"
+        }
+      ],
+      "secondaryOutcomes": [
+        {
+          "measure": "Relationship between translational biomarkers and clinical outcome",
+          "description": "To evaluate if the translational biomarkers can be prediction tools for the clinical outcomes.",
+          "timeFrame": "Through study completion, an average of 2 years"
+        }
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n1. Age \u2265 18 years old;\n2. Early-stage NSCLC patients underwent radical surgical resection;\n3. Sufficient tumor tissue and blood sample for study use;\n4. Available clinical-pathologic data, imaging data and follow-up date;\n5. Written informed consent.\n\nExclusion Criteria:\n\n1. History of other malignant tumors;\n2. Evidence of distant metastasis before surgery;\n3. Insufficient tumor tissue or blood sample for study use;\n4. Clinical-pathologic data, imaging data or follow-up date is not available;\n5. Other judgments by the Investigator that the patient should not participate in the study.",
+      "healthyVolunteers": false,
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ],
+      "studyPopulation": "Patients who meet the eligibility criteria will be included consecutively.",
+      "samplingMethod": "NON_PROBABILITY_SAMPLE"
+    },
+    "contactsLocationsModule": {
+      "centralContacts": [
+        {
+          "name": "Kezhong Chen, M.D.",
+          "role": "CONTACT",
+          "phone": "+86-010-88326657",
+          "email": "chenkezhong@pkuph.edu.cn"
+        },
+        {
+          "name": "Wenxiang Wang",
+          "role": "CONTACT",
+          "phone": "+86-010-88326657",
+          "email": "wangwenxiang@stu.pku.edu.cn"
+        }
+      ],
+      "overallOfficials": [
+        {
+          "name": "Jun Wang",
+          "affiliation": "Peking University People's Hospital",
+          "role": "STUDY_CHAIR"
+        }
+      ],
+      "locations": [
+        {
+          "facility": "Peking University People's Hospital",
+          "status": "RECRUITING",
+          "city": "Beijing",
+          "country": "China",
+          "contacts": [
+            {
+              "name": "Kezhong Chen",
+              "role": "CONTACT",
+              "phone": "+86-010-88326657",
+              "email": "chenkezhong@pkuph.edu.cn"
+            },
+            {
+              "name": "Wenxiang Wang",
+              "role": "CONTACT",
+              "phone": "+86-010-88326657",
+              "email": "wangwenxiang@stu.pku.edu.cn"
+            },
+            {
+              "name": "Jun Wang",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 39.9075,
+            "lon": 116.39723
+          }
+        }
+      ]
+    },
+    "ipdSharingStatementModule": {
+      "ipdSharing": "UNDECIDED"
+    }
+  },
+  "derivedSection": {
+    "miscInfoModule": {
+      "versionHolder": "2026-08-14"
+    },
+    "conditionBrowseModule": {
+      "meshes": [
+        {
+          "id": "D002289",
+          "term": "Carcinoma, Non-Small-Cell Lung"
+        }
+      ],
+      "ancestors": [
+        {
+          "id": "D002283",
+          "term": "Carcinoma, Bronchogenic"
+        },
+        {
+          "id": "D001984",
+          "term": "Bronchial Neoplasms"
+        },
+        {
+          "id": "D008175",
+          "term": "Lung Neoplasms"
+        },
+        {
+          "id": "D012142",
+          "term": "Respiratory Tract Neoplasms"
+        },
+        {
+          "id": "D013899",
+          "term": "Thoracic Neoplasms"
+        },
+        {
+          "id": "D009371",
+          "term": "Neoplasms by Site"
+        },
+        {
+          "id": "D009369",
+          "term": "Neoplasms"
+        },
+        {
+          "id": "D008171",
+          "term": "Lung Diseases"
+        },
+        {
+          "id": "D012140",
+          "term": "Respiratory Tract Diseases"
+        }
+      ]
+    }
+  },
+  "hasResults": false
+}

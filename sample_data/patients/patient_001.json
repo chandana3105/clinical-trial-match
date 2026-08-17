@@ -1,0 +1,71 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "patient-demo-001",
+        "gender": "female",
+        "birthDate": "1968-04-12"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "code": {
+          "text": "Stage II Non-Small Cell Lung Cancer (NSCLC)"
+        },
+        "onsetDateTime": "2025-03-14T00:00:00Z"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "code": {
+          "text": "Type 2 Diabetes Mellitus"
+        },
+        "onsetDateTime": "2019-06-01T00:00:00Z"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "medicationCodeableConcept": {
+          "text": "Metformin 500mg"
+        },
+        "status": "active",
+        "authoredOn": "2019-06-05T00:00:00Z"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "ECOG Performance Status"
+        },
+        "valueString": "1",
+        "effectiveDateTime": "2025-06-01T00:00:00Z"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "code": {
+          "text": "EGFR mutation test"
+        },
+        "valueString": "Negative",
+        "effectiveDateTime": "2025-03-20T00:00:00Z"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Procedure",
+        "code": {
+          "text": "Chemotherapy - Carboplatin/Paclitaxel"
+        },
+        "performedDateTime": "2025-04-01T00:00:00Z"
+      }
+    }
+  ]
+}
