@@ -33,17 +33,17 @@ and whether an independent auditor model catches it.
 
 ## Architecture
 
-```
-Synthea patient bundle ──┐
-                         ├──> TrialMatcherAgent ──> MatchDecision (per-clause citations)
-ClinicalTrials.gov ───────┘                              │
-   (raw eligibility text,                                 │
-    naive-parsed into clauses)                            ▼
-                                              GroundingVerifier (independent audit)
-                                                            │
-                                                            ▼
-                                          grounded / misgrounded / hallucinated / unverifiable
-```
+1. A Synthea patient bundle is loaded into a list of patient facts, each with
+   a stable id.
+2. A trial's eligibility text from ClinicalTrials.gov is split into
+   individual inclusion and exclusion clauses.
+3. `TrialMatcherAgent` reads both and returns a `MatchDecision` that cites a
+   patient fact for every clause.
+4. `GroundingVerifier` audits each citation independently and labels it
+   grounded, misgrounded, hallucinated or unverifiable.
+5. Optionally, `SelfVerificationLoop` sends every flagged citation back to
+   the matcher, which has to revise it or defend it, and then the revised
+   decision is audited again.
 
 Two separate LLM calls, two separate prompts, no shared context between them.
 The verifier only sees the raw facts, raw clauses, and the citations to
@@ -51,7 +51,7 @@ check. It never sees the matcher's reasoning text, on purpose: if it did, it
 could be persuaded by confident language instead of checking the underlying
 facts itself.
 
-## Status: Phase 1 and Phase 2 complete, Phase 3 planned
+## Status: Phases 1 and 2 complete, Phase 3 built and being evaluated
 
 - [x] **Phase 1**: Data layer (Synthea loader, ClinicalTrials.gov client and
       criteria parser) and the matcher agent with forced per-clause citation
@@ -60,11 +60,16 @@ facts itself.
       benchmark (54 citations across 8 scenarios and 3 synthetic trials)
       scored against a naive "citation exists" baseline. See
       `benchmark/run_benchmark.py` and `benchmark/labeled_scenarios.py`.
-- [ ] **Phase 3**: Self-verification loop. Move the verifier from a
+- [x] **Phase 3**: Self-verification loop. The verifier moves from a
       post-hoc audit into an in-the-loop challenge step, where the matcher
-      must revise or defend its reasoning before finalizing a decision.
-      Hypothesis: this reduces the misgrounded-citation rate compared to
-      one-shot matching. Not started yet.
+      must revise or defend each flagged citation before the decision is
+      final (`src/verification/loop.py`). Hypothesis: this reduces the
+      misgrounded-citation rate compared to one-shot matching. The benchmark
+      runner is `benchmark/run_phase3_benchmark.py`. Early runs are saved in
+      `benchmark/results/`, but several scenarios failed because the model
+      answered revisions with verdict labels outside the schema (for example
+      "not_satisfied"), so I'm not reporting Phase 3 numbers until that is
+      fixed and the full set runs cleanly.
 
 ## Benchmark results
 
@@ -161,8 +166,11 @@ instead of the offline fixture:
 python run_demo.py --real
 ```
 
-Run tests (no API key or Ollama needed, tests only cover the data/parsing
-layer):
+Run tests (no API key or Ollama needed). They cover the data and parsing
+layer, how the verifier's output is parsed and validated (including
+rejecting partial audits and retrying), and the challenge-then-reaudit flow
+of the self-verification loop. Whether a model judges citations well is
+measured by the labeled benchmark, not the unit tests.
 ```bash
 pytest tests/ -v
 ```
