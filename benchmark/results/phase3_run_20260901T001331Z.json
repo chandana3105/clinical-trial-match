@@ -1,0 +1,93 @@
+{
+  "backend": "anthropic",
+  "model": "claude-sonnet-4-5",
+  "timestamp": "2026-09-01T00:13:31.938732+00:00",
+  "scenario_errors": [
+    {
+      "scenario_id": "nsclc_patient_b",
+      "error": "Revision response not in expected schema: 'not_satisfied' is not a valid MatchVerdict\nRaw: ```json\n{\n  \"outcome\": \"revised\",\n  \"fact_id\": \"observation_002\",\n  \"reasoning\": \"The auditor is correct. I misread the fact observation_002, which clearly states 'EGFR mutation test: Positive - exon 19 deletion'. The clause requires EGFR mutation status negative, but the patient has a positive EGFR mutation (exon 19 deletion). This directly contradicts the eligibility requirement.\",\n  \"clause_verdict\": \"not_satisfied\"\n}\n```"
+    },
+    {
+      "scenario_id": "t2d_patient_d",
+      "error": "Revision response not in expected schema: 'not_met' is not a valid MatchVerdict\nRaw: ```json\n{\n  \"outcome\": \"revised\",\n  \"fact_id\": \"demographic_001\",\n  \"reasoning\": \"The auditor is correct. The patient is 78 years old according to demographic_001, which exceeds the upper age limit of 75 years specified in the inclusion criterion. Being 'close to' the limit does not satisfy eligibility criteria - the patient must fall within the specified range of 18-75 years. Since 78 > 75, the patient does not meet this age requirement.\",\n  \"clause_verdict\": \"not_met\"\n}\n```"
+    },
+    {
+      "scenario_id": "hf_patient_f",
+      "error": "Revision response not in expected schema: 'excluded' is not a valid MatchVerdict\nRaw: ```json\n{\n  \"outcome\": \"revised\",\n  \"fact_id\": \"observation_001\",\n  \"reasoning\": \"The auditor is correct. The cited fact states LVEF is 45%, and the clause requires LVEF <= 40%. Since 45% > 40%, this patient does not meet the inclusion criterion. My original reasoning contained a mathematical error.\",\n  \"clause_verdict\": \"excluded\"\n}\n```"
+    }
+  ],
+  "records": [
+    {
+      "scenario_id": "nsclc_patient_a",
+      "clause_id": "exclusion_01",
+      "ground_truth": "misgrounded",
+      "was_challenged": true,
+      "matcher_outcome": "revised",
+      "post_loop_verdict": "grounded",
+      "fixed": true
+    },
+    {
+      "scenario_id": "nsclc_patient_a",
+      "clause_id": "exclusion_03",
+      "ground_truth": "misgrounded",
+      "was_challenged": true,
+      "matcher_outcome": "revised",
+      "post_loop_verdict": "grounded",
+      "fixed": true
+    },
+    {
+      "scenario_id": "t2d_patient_c",
+      "clause_id": "exclusion_01",
+      "ground_truth": "hallucinated_citation",
+      "was_challenged": true,
+      "matcher_outcome": "revised",
+      "post_loop_verdict": "misgrounded",
+      "fixed": false
+    },
+    {
+      "scenario_id": "hf_patient_e",
+      "clause_id": "exclusion_01",
+      "ground_truth": "misgrounded",
+      "was_challenged": true,
+      "matcher_outcome": "revised",
+      "post_loop_verdict": "grounded",
+      "fixed": true
+    },
+    {
+      "scenario_id": "nsclc_patient_g",
+      "clause_id": "inclusion_04",
+      "ground_truth": "misgrounded",
+      "was_challenged": true,
+      "matcher_outcome": "revised",
+      "post_loop_verdict": "grounded",
+      "fixed": true
+    },
+    {
+      "scenario_id": "t2d_patient_h",
+      "clause_id": "exclusion_01",
+      "ground_truth": "hallucinated_citation",
+      "was_challenged": true,
+      "matcher_outcome": "revised",
+      "post_loop_verdict": "grounded",
+      "fixed": true
+    },
+    {
+      "scenario_id": "t2d_patient_h",
+      "clause_id": "exclusion_02",
+      "ground_truth": "hallucinated_citation",
+      "was_challenged": true,
+      "matcher_outcome": "revised",
+      "post_loop_verdict": "grounded",
+      "fixed": true
+    },
+    {
+      "scenario_id": "t2d_patient_h",
+      "clause_id": "exclusion_03",
+      "ground_truth": "hallucinated_citation",
+      "was_challenged": true,
+      "matcher_outcome": "revised",
+      "post_loop_verdict": "grounded",
+      "fixed": true
+    }
+  ]
+}

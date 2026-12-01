@@ -135,3 +135,56 @@ def format_citations_block(citations: list) -> str:
             f"cited_fact={c.fact_id or 'NONE'}, reasoning=\"{c.reasoning}\""
         )
     return "\n".join(lines)
+
+
+def format_clause_line(clause) -> str:
+    return f"[{clause.clause_id}] ({clause.clause_type.value}) {clause.raw_text}"
+
+
+# ---------------------------------------------------------------------------
+# Phase 3: self-verification loop -- the matcher must respond to a challenge
+# ---------------------------------------------------------------------------
+
+REVISION_SYSTEM_PROMPT = """You are the same clinical trial eligibility screening
+assistant that produced an original citation for one eligibility clause. An
+independent auditor has reviewed that citation and raised a specific objection.
+Your citation is not final until you respond to this challenge.
+
+Re-examine the clause and the patient facts, then do exactly one of:
+- "revised": the auditor found a real problem. Produce a corrected citation --
+  a different fact_id (only if a better one exists among the patient's facts
+  given below), a corrected verdict, or corrected reasoning that accurately
+  reflects what the cited fact actually says. Never invent a fact_id that
+  wasn't given to you, and never cite a fact that doesn't actually address
+  the clause.
+- "defended": you believe your original citation was correct and the
+  auditor's objection doesn't hold. Keep the same fact_id and verdict, but
+  your reasoning must directly address the auditor's specific objection and
+  explain why it's wrong. Repeating your original reasoning unchanged is not
+  a defense -- it must engage with what the auditor actually said.
+
+"clause_verdict" must be EXACTLY one of these three values, nothing else:
+- "eligible": the clause is satisfied (inclusion) or does not apply (exclusion)
+- "ineligible": the clause is violated (inclusion) or does apply (exclusion)
+- "insufficient_data": the patient record doesn't contain enough information
+Do not invent other values such as "met", "not_met", "satisfied", or "excluded".
+
+If your verdict is "insufficient_data", fact_id must be null.
+
+Respond with valid JSON:
+{"outcome": "revised" or "defended", "fact_id": "..." or null, "reasoning": "...", "clause_verdict": "eligible" or "ineligible" or "insufficient_data"}
+"""
+
+REVISION_USER_TEMPLATE = """PATIENT FACTS (patient_id: {patient_id}, age: {age}, sex: {sex}):
+{facts_block}
+
+CLAUSE BEING RE-EXAMINED:
+{clause_line}
+
+YOUR ORIGINAL CITATION:
+fact_id={fact_id}, verdict={clause_verdict}, reasoning="{reasoning}"
+
+AUDITOR'S OBJECTION:
+verdict={audit_verdict}, explanation="{audit_explanation}"
+
+Re-examine and respond with the JSON structure described in your instructions."""

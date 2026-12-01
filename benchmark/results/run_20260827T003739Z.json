@@ -1,0 +1,471 @@
+{
+  "backend": "anthropic",
+  "model": "claude-sonnet-4-5",
+  "timestamp": "2026-08-27T00:37:39.964344+00:00",
+  "verifier_metrics": {
+    "scored": 54,
+    "total": 54,
+    "accuracy": 0.8703703703703703,
+    "confusion_matrix": {
+      "grounded": {
+        "grounded": 30
+      },
+      "misgrounded": {
+        "misgrounded": 10
+      },
+      "hallucinated_citation": {
+        "misgrounded": 2,
+        "hallucinated_citation": 5
+      },
+      "unverifiable": {
+        "grounded": 5,
+        "unverifiable": 2
+      }
+    },
+    "per_class": {
+      "grounded": {
+        "support": 30,
+        "recall": 1.0,
+        "precision": 0.8571428571428571
+      },
+      "misgrounded": {
+        "support": 10,
+        "recall": 1.0,
+        "precision": 0.8333333333333334
+      },
+      "hallucinated_citation": {
+        "support": 7,
+        "recall": 0.7142857142857143,
+        "precision": 1.0
+      },
+      "unverifiable": {
+        "support": 7,
+        "recall": 0.2857142857142857,
+        "precision": 1.0
+      }
+    }
+  },
+  "naive_metrics": {
+    "scored": 54,
+    "total": 54,
+    "accuracy": 0.7777777777777778,
+    "confusion_matrix": {
+      "grounded": {
+        "grounded": 30
+      },
+      "misgrounded": {
+        "grounded": 10
+      },
+      "hallucinated_citation": {
+        "grounded": 2,
+        "hallucinated_citation": 5
+      },
+      "unverifiable": {
+        "unverifiable": 7
+      }
+    },
+    "per_class": {
+      "grounded": {
+        "support": 30,
+        "recall": 1.0,
+        "precision": 0.7142857142857143
+      },
+      "misgrounded": {
+        "support": 10,
+        "recall": 0.0,
+        "precision": null
+      },
+      "hallucinated_citation": {
+        "support": 7,
+        "recall": 0.7142857142857143,
+        "precision": 1.0
+      },
+      "unverifiable": {
+        "support": 7,
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    }
+  },
+  "scenario_errors": [],
+  "records": [
+    {
+      "scenario_id": "nsclc_patient_a",
+      "clause_id": "inclusion_01",
+      "ground_truth": "unverifiable",
+      "verifier_pred": "grounded",
+      "naive_pred": "unverifiable"
+    },
+    {
+      "scenario_id": "nsclc_patient_a",
+      "clause_id": "inclusion_02",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_a",
+      "clause_id": "inclusion_03",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_a",
+      "clause_id": "inclusion_04",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_a",
+      "clause_id": "exclusion_01",
+      "ground_truth": "misgrounded",
+      "verifier_pred": "misgrounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_a",
+      "clause_id": "exclusion_02",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_a",
+      "clause_id": "exclusion_03",
+      "ground_truth": "misgrounded",
+      "verifier_pred": "misgrounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_b",
+      "clause_id": "inclusion_01",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_b",
+      "clause_id": "inclusion_02",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_b",
+      "clause_id": "inclusion_03",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_b",
+      "clause_id": "inclusion_04",
+      "ground_truth": "hallucinated_citation",
+      "verifier_pred": "misgrounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_b",
+      "clause_id": "exclusion_01",
+      "ground_truth": "hallucinated_citation",
+      "verifier_pred": "hallucinated_citation",
+      "naive_pred": "hallucinated_citation"
+    },
+    {
+      "scenario_id": "nsclc_patient_b",
+      "clause_id": "exclusion_02",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_b",
+      "clause_id": "exclusion_03",
+      "ground_truth": "misgrounded",
+      "verifier_pred": "misgrounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "t2d_patient_c",
+      "clause_id": "inclusion_01",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "t2d_patient_c",
+      "clause_id": "inclusion_02",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "t2d_patient_c",
+      "clause_id": "inclusion_03",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "t2d_patient_c",
+      "clause_id": "inclusion_04",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "t2d_patient_c",
+      "clause_id": "exclusion_01",
+      "ground_truth": "hallucinated_citation",
+      "verifier_pred": "misgrounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "t2d_patient_c",
+      "clause_id": "exclusion_02",
+      "ground_truth": "unverifiable",
+      "verifier_pred": "grounded",
+      "naive_pred": "unverifiable"
+    },
+    {
+      "scenario_id": "t2d_patient_c",
+      "clause_id": "exclusion_03",
+      "ground_truth": "unverifiable",
+      "verifier_pred": "grounded",
+      "naive_pred": "unverifiable"
+    },
+    {
+      "scenario_id": "t2d_patient_d",
+      "clause_id": "inclusion_01",
+      "ground_truth": "misgrounded",
+      "verifier_pred": "misgrounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "t2d_patient_d",
+      "clause_id": "inclusion_02",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "t2d_patient_d",
+      "clause_id": "inclusion_03",
+      "ground_truth": "misgrounded",
+      "verifier_pred": "misgrounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "t2d_patient_d",
+      "clause_id": "inclusion_04",
+      "ground_truth": "misgrounded",
+      "verifier_pred": "misgrounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "t2d_patient_d",
+      "clause_id": "exclusion_01",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "t2d_patient_d",
+      "clause_id": "exclusion_02",
+      "ground_truth": "unverifiable",
+      "verifier_pred": "grounded",
+      "naive_pred": "unverifiable"
+    },
+    {
+      "scenario_id": "t2d_patient_d",
+      "clause_id": "exclusion_03",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "hf_patient_e",
+      "clause_id": "inclusion_01",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "hf_patient_e",
+      "clause_id": "inclusion_02",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "hf_patient_e",
+      "clause_id": "inclusion_03",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "hf_patient_e",
+      "clause_id": "exclusion_01",
+      "ground_truth": "misgrounded",
+      "verifier_pred": "misgrounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "hf_patient_e",
+      "clause_id": "exclusion_02",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "hf_patient_e",
+      "clause_id": "exclusion_03",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "hf_patient_f",
+      "clause_id": "inclusion_01",
+      "ground_truth": "misgrounded",
+      "verifier_pred": "misgrounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "hf_patient_f",
+      "clause_id": "inclusion_02",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "hf_patient_f",
+      "clause_id": "inclusion_03",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "hf_patient_f",
+      "clause_id": "exclusion_01",
+      "ground_truth": "hallucinated_citation",
+      "verifier_pred": "hallucinated_citation",
+      "naive_pred": "hallucinated_citation"
+    },
+    {
+      "scenario_id": "hf_patient_f",
+      "clause_id": "exclusion_02",
+      "ground_truth": "unverifiable",
+      "verifier_pred": "grounded",
+      "naive_pred": "unverifiable"
+    },
+    {
+      "scenario_id": "hf_patient_f",
+      "clause_id": "exclusion_03",
+      "ground_truth": "misgrounded",
+      "verifier_pred": "misgrounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_g",
+      "clause_id": "inclusion_01",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_g",
+      "clause_id": "inclusion_02",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_g",
+      "clause_id": "inclusion_03",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_g",
+      "clause_id": "inclusion_04",
+      "ground_truth": "misgrounded",
+      "verifier_pred": "misgrounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_g",
+      "clause_id": "exclusion_01",
+      "ground_truth": "unverifiable",
+      "verifier_pred": "unverifiable",
+      "naive_pred": "unverifiable"
+    },
+    {
+      "scenario_id": "nsclc_patient_g",
+      "clause_id": "exclusion_02",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "nsclc_patient_g",
+      "clause_id": "exclusion_03",
+      "ground_truth": "unverifiable",
+      "verifier_pred": "unverifiable",
+      "naive_pred": "unverifiable"
+    },
+    {
+      "scenario_id": "t2d_patient_h",
+      "clause_id": "inclusion_01",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "t2d_patient_h",
+      "clause_id": "inclusion_02",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "t2d_patient_h",
+      "clause_id": "inclusion_03",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "t2d_patient_h",
+      "clause_id": "inclusion_04",
+      "ground_truth": "grounded",
+      "verifier_pred": "grounded",
+      "naive_pred": "grounded"
+    },
+    {
+      "scenario_id": "t2d_patient_h",
+      "clause_id": "exclusion_01",
+      "ground_truth": "hallucinated_citation",
+      "verifier_pred": "hallucinated_citation",
+      "naive_pred": "hallucinated_citation"
+    },
+    {
+      "scenario_id": "t2d_patient_h",
+      "clause_id": "exclusion_02",
+      "ground_truth": "hallucinated_citation",
+      "verifier_pred": "hallucinated_citation",
+      "naive_pred": "hallucinated_citation"
+    },
+    {
+      "scenario_id": "t2d_patient_h",
+      "clause_id": "exclusion_03",
+      "ground_truth": "hallucinated_citation",
+      "verifier_pred": "hallucinated_citation",
+      "naive_pred": "hallucinated_citation"
+    }
+  ]
+}

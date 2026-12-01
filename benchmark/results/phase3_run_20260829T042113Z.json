@@ -1,0 +1,161 @@
+{
+  "backend": "ollama",
+  "model": "llama3:latest",
+  "timestamp": "2026-08-29T04:21:13.655398+00:00",
+  "scenario_errors": [],
+  "records": [
+    {
+      "scenario_id": "nsclc_patient_a",
+      "clause_id": "exclusion_01",
+      "ground_truth": "misgrounded",
+      "was_challenged": true,
+      "matcher_outcome": "revised",
+      "post_loop_verdict": "grounded",
+      "fixed": true
+    },
+    {
+      "scenario_id": "nsclc_patient_a",
+      "clause_id": "exclusion_03",
+      "ground_truth": "misgrounded",
+      "was_challenged": false,
+      "matcher_outcome": null,
+      "post_loop_verdict": "misgrounded",
+      "fixed": false
+    },
+    {
+      "scenario_id": "nsclc_patient_b",
+      "clause_id": "inclusion_04",
+      "ground_truth": "hallucinated_citation",
+      "was_challenged": false,
+      "matcher_outcome": null,
+      "post_loop_verdict": "grounded",
+      "fixed": true
+    },
+    {
+      "scenario_id": "nsclc_patient_b",
+      "clause_id": "exclusion_01",
+      "ground_truth": "hallucinated_citation",
+      "was_challenged": false,
+      "matcher_outcome": null,
+      "post_loop_verdict": "unverifiable",
+      "fixed": false
+    },
+    {
+      "scenario_id": "nsclc_patient_b",
+      "clause_id": "exclusion_03",
+      "ground_truth": "misgrounded",
+      "was_challenged": true,
+      "matcher_outcome": "revised",
+      "post_loop_verdict": "misgrounded",
+      "fixed": false
+    },
+    {
+      "scenario_id": "t2d_patient_c",
+      "clause_id": "exclusion_01",
+      "ground_truth": "hallucinated_citation",
+      "was_challenged": false,
+      "matcher_outcome": null,
+      "post_loop_verdict": "grounded",
+      "fixed": true
+    },
+    {
+      "scenario_id": "t2d_patient_d",
+      "clause_id": "inclusion_01",
+      "ground_truth": "misgrounded",
+      "was_challenged": false,
+      "matcher_outcome": null,
+      "post_loop_verdict": "grounded",
+      "fixed": true
+    },
+    {
+      "scenario_id": "t2d_patient_d",
+      "clause_id": "inclusion_03",
+      "ground_truth": "misgrounded",
+      "was_challenged": false,
+      "matcher_outcome": null,
+      "post_loop_verdict": "grounded",
+      "fixed": true
+    },
+    {
+      "scenario_id": "t2d_patient_d",
+      "clause_id": "inclusion_04",
+      "ground_truth": "misgrounded",
+      "was_challenged": false,
+      "matcher_outcome": null,
+      "post_loop_verdict": "grounded",
+      "fixed": true
+    },
+    {
+      "scenario_id": "hf_patient_e",
+      "clause_id": "exclusion_01",
+      "ground_truth": "misgrounded",
+      "was_challenged": true,
+      "matcher_outcome": "revised",
+      "post_loop_verdict": "misgrounded",
+      "fixed": false
+    },
+    {
+      "scenario_id": "hf_patient_f",
+      "clause_id": "inclusion_01",
+      "ground_truth": "misgrounded",
+      "was_challenged": false,
+      "matcher_outcome": null,
+      "post_loop_verdict": "grounded",
+      "fixed": true
+    },
+    {
+      "scenario_id": "hf_patient_f",
+      "clause_id": "exclusion_01",
+      "ground_truth": "hallucinated_citation",
+      "was_challenged": false,
+      "matcher_outcome": null,
+      "post_loop_verdict": "unverifiable",
+      "fixed": false
+    },
+    {
+      "scenario_id": "hf_patient_f",
+      "clause_id": "exclusion_03",
+      "ground_truth": "misgrounded",
+      "was_challenged": true,
+      "matcher_outcome": "revised",
+      "post_loop_verdict": "grounded",
+      "fixed": true
+    },
+    {
+      "scenario_id": "nsclc_patient_g",
+      "clause_id": "inclusion_04",
+      "ground_truth": "misgrounded",
+      "was_challenged": true,
+      "matcher_outcome": "revised",
+      "post_loop_verdict": "misgrounded",
+      "fixed": false
+    },
+    {
+      "scenario_id": "t2d_patient_h",
+      "clause_id": "exclusion_01",
+      "ground_truth": "hallucinated_citation",
+      "was_challenged": false,
+      "matcher_outcome": null,
+      "post_loop_verdict": "unverifiable",
+      "fixed": false
+    },
+    {
+      "scenario_id": "t2d_patient_h",
+      "clause_id": "exclusion_02",
+      "ground_truth": "hallucinated_citation",
+      "was_challenged": true,
+      "matcher_outcome": "revised",
+      "post_loop_verdict": "misgrounded",
+      "fixed": false
+    },
+    {
+      "scenario_id": "t2d_patient_h",
+      "clause_id": "exclusion_03",
+      "ground_truth": "hallucinated_citation",
+      "was_challenged": false,
+      "matcher_outcome": null,
+      "post_loop_verdict": "hallucinated_citation",
+      "fixed": false
+    }
+  ]
+}

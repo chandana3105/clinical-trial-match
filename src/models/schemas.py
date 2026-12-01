@@ -130,3 +130,42 @@ class GroundingCheck(BaseModel):
     clause_id: str
     verdict: GroundingVerdict
     explanation: str
+
+
+# ---------------------------------------------------------------------------
+# Verification loop (Phase 3 — Option C)
+# ---------------------------------------------------------------------------
+
+class RevisionOutcome(str, Enum):
+    REVISED = "revised"    # matcher changed the citation in response to the challenge
+    DEFENDED = "defended"  # matcher kept the same citation, with a direct rebuttal
+
+
+class RevisionResult(BaseModel):
+    """
+    Record of one challenge-response round: the verifier's objection to a
+    single citation, and how the matcher responded when confronted with it
+    directly, before the decision was finalized. Kept as its own artifact
+    rather than just overwriting the citation, so the loop's behavior is
+    itself inspectable -- did it actually revise things, or mostly defend?
+    """
+    clause_id: str
+    original_citation: Citation
+    challenge: GroundingCheck
+    outcome: RevisionOutcome
+    revised_citation: Citation  # identical to original_citation when outcome is DEFENDED
+    response_reasoning: str = Field(
+        ..., description="Matcher's explanation for why it revised or is defending"
+    )
+
+
+class LoopResult(BaseModel):
+    """
+    Output of the Phase 3 self-verification loop: the (possibly revised)
+    final decision, a fresh verifier pass over that final decision, and the
+    full revision trace -- so "did the loop help" is answerable from the
+    artifact itself, not just asserted.
+    """
+    final_decision: MatchDecision
+    final_checks: list[GroundingCheck]
+    revisions: list[RevisionResult]
